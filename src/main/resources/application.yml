@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: saju-newyear
+  datasource:
+    # 로컬 기본: 파일형 H2(MySQL 호환 모드). 설치할 것이 없어 윈도우 8GB 노트북에서도 바로 실행된다.
+    url: jdbc:h2:file:./data/saju;MODE=MySQL;DATABASE_TO_LOWER=TRUE;NON_KEYWORDS=VALUE
+    username: sa
+    password:
+    hikari:
+      maximum-pool-size: 5
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: 8080
+  shutdown: graceful
+
+saju:
+  retention-days: 90
+  purge-cron: "0 30 4 * * *"
+
+---
+spring:
+  config:
+    activate:
+      on-profile: mysql
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/saju?serverTimezone=UTC&characterEncoding=UTF-8}
+    username: ${DB_USER:saju}
+    password: ${DB_PASSWORD:}
