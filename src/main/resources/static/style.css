@@ -1,0 +1,29 @@
+/* 40~50대가 휴대폰으로 읽기 쉽게: 기본 18px, 단일 칼럼, 큰 버튼 */
+:root{--bg:#fbfaf8;--surface:#fff;--ink:#1f1d1c;--muted:#5f5a55;--line:#e4dfd9;--seal:#b3261e;--seal-ink:#fff;--gold:#8a6a1f;--good:#2e6b3a;--warn:#a1401c;
+--display:"Gowun Batang","Nanum Myeongjo",serif;--body:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#171514;--surface:#211e1c;--ink:#f2eee9;--muted:#b5ada5;--line:#3a3532;--seal:#e0574d;--seal-ink:#1a0f0e;--gold:#d6b25e;--good:#7fc48c;--warn:#f0956f;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.7}
+.wrap{max-width:34rem;margin:0 auto;padding:2rem 16px 3rem;display:flex;flex-direction:column;gap:1.5rem}
+h1{font-family:var(--display);font-size:1.7rem;line-height:1.3;margin:0}
+h2{font-size:1.05rem;margin:0 0 .4rem;color:var(--gold)}
+.sub{color:var(--muted);margin:.2rem 0 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:.75rem;padding:1.1rem 1.25rem;display:flex;flex-direction:column;gap:.6rem}
+label{font-weight:700}
+input,select{font:inherit;font-size:1.1rem;padding:.65rem .75rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg);color:var(--ink);width:100%}
+.row{display:flex;gap:.6rem;flex-wrap:wrap}.row>*{flex:1 1 9rem;min-width:0}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-weight:400}.check input{width:1.4rem;height:1.4rem;flex:none;margin-top:.2rem}
+button{font:inherit;font-weight:700;font-size:1.1rem;border:0;border-radius:.5rem;padding:.85rem 1.2rem;cursor:pointer;background:var(--seal);color:var(--seal-ink)}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.err{color:var(--warn);margin:0;font-weight:500}
+.note{font-size:.85rem;color:var(--muted);margin:0}
+.bars{display:flex;flex-direction:column;gap:.3rem}
+.bar{display:grid;grid-template-columns:2.2rem 1fr 1.5rem;align-items:center;gap:.5rem;font-variant-numeric:tabular-nums}
+.bar i{display:block;height:.7rem;border-radius:.35rem;background:var(--gold)}
+.month{display:grid;grid-template-columns:6.5rem 1fr;gap:.2rem .8rem;padding:.7rem 0;border-top:1px solid var(--line)}
+.month:first-of-type{border-top:0}
+.grade{font-weight:700}.grade.좋음{color:var(--good)}.grade.조심{color:var(--warn)}
+.testpay{border:2px dashed var(--seal)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;word-break:break-all}

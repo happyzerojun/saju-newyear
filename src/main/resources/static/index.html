@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>정미년 신년운세</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>2027 정미년 신년운세</h1>
+    <p class="sub">생년월일로 올해 재물 흐름을 달마다 짚어 드려요.</p>
+  </header>
+
+  <form class="card" id="birthForm">
+    <label for="birthDate">양력 생년월일</label>
+    <input type="date" id="birthDate" required min="1920-01-01" max="2050-12-31" value="1972-08-15">
+    <label for="birthTime">태어난 시각 (모르면 비워 두세요)</label>
+    <input type="time" id="birthTime">
+    <button type="submit">무료 미리보기</button>
+    <p class="err" id="birthErr" hidden></p>
+  </form>
+
+  <section class="card" id="preview" hidden>
+    <h2>미리보기</h2>
+    <p id="pvHead"></p>
+    <p id="pvDay"></p>
+    <div class="bars" id="pvBars"></div>
+    <p id="pvYear"></p>
+    <p><b id="pvGood"></b></p>
+  </section>
+
+  <form class="card" id="orderForm" hidden>
+    <h2>전체 풀이 받기 · 9,900원</h2>
+    <p class="note">월별 재물 흐름 12개월, 좋은 달·조심할 달, 오행 균형 조언이 들어 있어요.</p>
+    <label class="check"><input type="checkbox" id="consent">
+      <span>[필수] 생년월일·태어난 시각을 리포트 작성에 쓰고, 결제 후 90일 동안 보관한 뒤 파기하는 데 동의합니다.</span></label>
+    <button type="submit" id="orderBtn">주문하기</button>
+    <p class="err" id="orderErr" hidden></p>
+  </form>
+
+  <section class="card testpay" id="pay" hidden>
+    <h2>테스트 결제</h2>
+    <p class="note">사업자 등록 전 데모라 실제 돈이 나가지 않는 목업 결제입니다. 카카오페이·네이버페이 버튼 자리입니다.</p>
+    <p>주문 금액 <b id="payAmount"></b></p>
+    <button type="button" id="payBtn">테스트 결제 승인</button>
+    <button type="button" class="ghost" id="payFailBtn">거절되는 경우 보기</button>
+    <p class="err" id="payErr" hidden></p>
+  </section>
+
+  <p class="note">재미로 보는 참고용 운세입니다. 투자·대출·계약·건강에 관한 결정을 권하지 않습니다.</p>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

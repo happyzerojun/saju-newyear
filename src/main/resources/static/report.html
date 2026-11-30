@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>나의 정미년 리포트</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1 id="title">2027 정미년 리포트</h1>
+    <p class="sub" id="sub"></p>
+  </header>
+  <p class="err" id="err" hidden></p>
+
+  <section class="card" id="keep" hidden>
+    <h2>이 주소를 저장해 두세요</h2>
+    <p class="note">회원가입 없이 이 주소로만 다시 열 수 있어요. 다른 사람과 공유하지 마세요.</p>
+    <p class="mono" id="link"></p>
+    <button type="button" class="ghost" id="copy">주소 복사</button>
+  </section>
+
+  <section class="card" id="summary" hidden>
+    <h2>한눈에 보기</h2>
+    <p id="best"></p>
+    <p id="caution"></p>
+    <p id="tip"></p>
+  </section>
+
+  <section class="card" id="months" hidden><h2>월별 재물 흐름</h2></section>
+
+  <section class="card" id="danger" hidden>
+    <h2>내 정보 지우기</h2>
+    <p class="note">생년월일과 리포트를 바로 지웁니다. 결제 기록(금액·일시)만 법정 보관을 위해 남습니다.</p>
+    <button type="button" class="ghost" id="del">지금 지우기</button>
+    <p id="delMsg" hidden></p>
+  </section>
+  <p class="note" id="disclaimer"></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const token = location.hash.slice(1);
+const show = (id) => { $(id).hidden = false; };
+function err(msg) { $('err').textContent = msg; $('err').hidden = false; }
+
+async function load() {
+  if (!token) return err('열람 주소가 올바르지 않습니다.');
+  const res = await fetch('/api/reports/me', { headers: { 'X-Access-Token': token } });
+  const body = await res.json();
+  if (!res.ok) return err(body.message);
+  const p = body.preview;
+  $('title').textContent = `${p.animal}띠의 ${body.targetYear} ${body.yearPillar}년`;
+  $('sub').textContent = body.preview.yearOverview;
+  $('link').textContent = location.href; show('keep');
+  $('best').textContent = '재물 흐름이 좋은 달: ' + body.bestMonths.join(', ');
+  $('caution').textContent = '조심할 달: ' + (body.cautionMonths.length ? body.cautionMonths.join(', ') : '크게 조심할 달은 없어요');
+  $('tip').textContent = body.balanceTip; show('summary');
+  for (const m of body.months) {
+    const row = document.createElement('div'); row.className = 'month';
+    const left = document.createElement('div');
+    const label = document.createElement('b'); label.textContent = m.label;
+    const g = document.createElement('div'); g.className = 'grade ' + m.grade; g.textContent = m.grade;
+    left.append(label, g);
+    const right = document.createElement('div');
+    const meta = document.createElement('div'); meta.className = 'note';
+    meta.textContent = `${m.startDate}부터 · ${m.pillar} · ${m.relation}`;
+    const t = document.createElement('div'); t.textContent = m.text;
+    right.append(meta, t); row.append(left, right); $('months').append(row);
+  }
+  show('months'); show('danger');
+  $('disclaimer').textContent = body.disclaimer;
+}
+
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(location.href); $('copy').textContent = '복사했어요'; }
+  catch { getSelection().selectAllChildren($('link')); }
+});
+$('del').addEventListener('click', async () => {
+  if ($('del').dataset.armed !== '1') { $('del').dataset.armed = '1'; $('del').textContent = '한 번 더 누르면 지워집니다'; return; }
+  const res = await fetch('/api/me', { method: 'DELETE', headers: { 'X-Access-Token': token } });
+  $('delMsg').textContent = res.ok ? '지웠습니다. 이 주소로는 더 이상 리포트를 볼 수 없어요.' : '지우지 못했어요. 잠시 후 다시 시도해 주세요.';
+  $('delMsg').hidden = false; $('months').hidden = true; $('summary').hidden = true;
+});
+load().catch(() => err('리포트를 불러오지 못했어요.'));
+</script>
+</body>
+</html>
